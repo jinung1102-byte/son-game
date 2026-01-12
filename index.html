@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>일장기 지우기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>안성 독립운동가 신낙균 선생님을 도와 일장기를 지워보세요!</h1>
+
+    <section class="panel">
+      <div class="stage" id="stage">
+        <img id="bg" src="assets/son.jpg" alt="손기정 선수 이미지" />
+        <canvas id="scratch"></canvas>
+
+        <!-- ✅ 퍼즐이 들어갈 "가슴 자리" 오버레이(처음엔 숨김) -->
+        <div id="chestPuzzle" class="chest-puzzle hidden">
+          <div id="board" class="board"></div>
+        </div>
+      </div>
+
+      <div class="status">
+        <div id="scratchStatus">일장기 지우기: 0%</div>
+        <div id="puzzleStatus">태극기 달아주기: 0%</div>
+      </div>
+
+      <div class="controls">
+        <button id="resetBtn" type="button">처음부터 다시</button>
+        <button id="shuffleBtn" type="button" disabled>퍼즐 섞기</button>
+      </div>
+
+      <!-- ✅ 퍼즐 조각 보관함(일장기 성공 후 활성화) -->
+      <div class="tray-wrap">
+        <div class="tray-title">퍼즐 조각</div>
+        <div id="tray" class="tray disabled"></div>
+      </div>
+
+      <p class="hint">
+        ※ 일장기는 가슴 영역에만 표시됩니다. <b>90% 이상</b> 지우면 같은 자리에 태극기 퍼즐(9조각)이 나타납니다.
+      </p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

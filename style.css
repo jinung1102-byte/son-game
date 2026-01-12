@@ -1,0 +1,149 @@
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+h1 { margin: 0 0 14px 0; }
+
+.panel {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid #ccc;
+  overflow: hidden;
+  background: #fff;
+  touch-action: none;
+}
+
+#bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+}
+
+#scratch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ✅ 가슴 자리 퍼즐 오버레이 */
+.hidden { display: none; }
+
+.chest-puzzle {
+  position: absolute;
+  /* left/top/width/height는 JS가 가슴 영역에 맞춰 세팅 */
+  pointer-events: none; /* 기본은 막아두고, 퍼즐 활성화 시 board가 받게 함 */
+}
+
+.board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  border: 1px solid rgba(0,0,0,0.25);
+  background: rgba(255,255,255,0.25);
+  pointer-events: auto;
+}
+
+.slot {
+  border: 1px dashed rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 상태/버튼 */
+.status {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+  font-weight: 800;
+}
+
+.controls {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 퍼즐 트레이 */
+.tray-wrap {
+  margin-top: 12px;
+}
+
+.tray-title {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.tray {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 170px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  background: #fff;
+}
+
+.tray.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.piece {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-repeat: no-repeat;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+.piece.dragging {
+  cursor: grabbing;
+  opacity: 0.9;
+  z-index: 9999;
+  position: relative;
+}
+
+.hint {
+  margin-top: 10px;
+  line-height: 1.5;
+  color: #333;
+}
